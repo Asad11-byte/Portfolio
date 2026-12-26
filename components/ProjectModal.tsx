@@ -15,6 +15,11 @@ export default function ProjectModal({
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   useBodyScrollLock(Boolean(project));
+  const liveUrl = project?.liveUrl
+    ? /^https?:\/\//i.test(project.liveUrl)
+      ? project.liveUrl
+      : `https://${project.liveUrl}`
+    : undefined;
 
   useEffect(() => {
     if (!project) return;
@@ -112,9 +117,9 @@ export default function ProjectModal({
               </div>
 
               <div className="mt-7 flex flex-wrap gap-3">
-                {project.liveUrl && (
+                {liveUrl && (
                   <a
-                    href={project.liveUrl}
+                    href={liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 rounded-lg bg-indigo-500 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-indigo-400"

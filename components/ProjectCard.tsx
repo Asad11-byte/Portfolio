@@ -5,14 +5,6 @@ import { useRef, useState } from 'react';
 import type { Project } from '@/data/projects';
 import TechBadge from './TechBadge';
 
-const SIZE_CLASSES: Record<Project['size'], string> = {
-  sm: 'lg:col-span-1 row-span-1',
-  md: 'sm:col-span-2 lg:col-span-2 row-span-1',
-  lg: 'sm:col-span-2 lg:col-span-2 row-span-2',
-  wide: 'sm:col-span-2 lg:col-span-3 row-span-1',
-  tall: 'lg:col-span-1 row-span-2',
-};
-
 export default function ProjectCard({
   project,
   onSelect,
@@ -68,7 +60,7 @@ export default function ProjectCard({
       animate={inView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
       whileHover={{ y: -4 }}
-      className={`group relative cursor-pointer overflow-hidden border border-white/10 bg-zinc-900/40 transition-[border-color,transform] duration-300 hover:border-blue-400/60 ${SIZE_CLASSES[project.size]}`}
+      className="group relative min-h-[430px] cursor-pointer overflow-hidden border border-slate-200 bg-slate-100 transition-[border-color,transform] duration-300 hover:-translate-y-1 hover:border-sky-500"
     >
       {/* Media layer */}
       <div className="absolute inset-0">
@@ -85,26 +77,22 @@ export default function ProjectCard({
             className="h-full w-full object-cover"
           />
         )}
-        <div
-          className={`absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/10 transition-opacity duration-300 ${
-            hovered ? 'opacity-70' : 'opacity-90'
-          }`}
-        />
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/20 to-transparent" />
       </div>
 
       {/* Content layer */}
       <div className="relative flex h-full flex-col justify-end p-5 sm:p-6">
         <div className="mb-2 flex items-center gap-2">
-          <span className="text-[11px] font-mono uppercase tracking-widest text-indigo-300/80">
-            {project.category}
+          <span className="text-[11px] font-mono uppercase tracking-widest text-sky-300">
+            {project.category || 'AI System'}
           </span>
-          <span className="text-[11px] font-mono text-zinc-500">{project.year}</span>
+          <span className="text-[11px] font-mono text-zinc-400">{project.year}</span>
         </div>
         <h3 className="font-display text-xl font-semibold text-white sm:text-2xl">
           {project.title}
         </h3>
-        <p className="mt-1.5 line-clamp-2 text-sm text-zinc-400">{project.description}</p>
-        <div className="mt-3 flex flex-wrap gap-1.5 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100">
+        <p className="mt-1.5 line-clamp-2 text-sm text-zinc-300">{project.description || project.longDescription}</p>
+        <div className="mt-3 flex flex-wrap gap-1.5 opacity-100 transition-opacity duration-300">
           {project.techStack.slice(0, 3).map((t) => (
             <TechBadge key={t} label={t} />
           ))}
@@ -112,7 +100,7 @@ export default function ProjectCard({
       </div>
 
       {/* Corner glow accent */}
-      <div className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-indigo-500/20 blur-3xl transition-opacity duration-500 group-hover:opacity-100 opacity-0" />
+      <div className="pointer-events-none absolute right-5 top-5 h-8 w-8 border-r border-t border-white/70" />
     </motion.div>
   );
 }

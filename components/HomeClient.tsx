@@ -6,51 +6,94 @@ import Header from './Header';
 import Hero from './Hero';
 import ProjectCard from './ProjectCard';
 import ProjectModal from './ProjectModal';
+import { siteConfig } from '@/lib/site-config';
 
 export default function HomeClient({ projects }: { projects: Project[] }) {
   const [selected, setSelected] = useState<Project | null>(null);
+  const expertise = [
+    {
+      number: '01',
+      title: 'LLM Applications',
+      text: 'Production interfaces for reasoning, tool use, structured output, and human-in-the-loop workflows.',
+    },
+    {
+      number: '02',
+      title: 'Agentic Systems',
+      text: 'Stateful agents and orchestration patterns designed for dependable multi-step execution.',
+    },
+    {
+      number: '03',
+      title: 'Retrieval & Context',
+      text: 'RAG pipelines, embeddings, vector search, and grounded responses over private knowledge.',
+    },
+  ];
 
   return (
     <>
       <Header />
-      <main className="relative mx-auto max-w-6xl px-6 pb-32 sm:px-10 lg:px-16">
-        <Hero />
+      <main className="bg-white">
+        <div className="mx-auto max-w-7xl px-6 lg:px-10">
+          <Hero projectCount={projects.length} />
 
-      <section id="work" className="pt-16">
-        <div className="mb-10 flex items-end justify-between border-b border-white/10 pb-6">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-blue-400">
-              01 / Selected work
-            </p>
-            <h2 className="mt-2 font-display text-3xl font-semibold text-white sm:text-4xl">
-              Things I&apos;ve built
-            </h2>
-          </div>
-          <span className="hidden font-mono text-xs text-zinc-600 sm:block">
-            {projects.length} project{projects.length === 1 ? '' : 's'}
-          </span>
+          <section id="expertise" className="py-20 sm:py-28">
+            <div className="grid gap-10 lg:grid-cols-[0.65fr_1.35fr]">
+              <div>
+                <p className="font-mono text-xs uppercase tracking-[0.18em] text-sky-700">Expertise / 01</p>
+                <h2 className="mt-4 max-w-sm font-display text-4xl font-semibold tracking-tight text-slate-950">From model capability to useful software.</h2>
+              </div>
+              <div className="grid border-t border-slate-200 md:grid-cols-3">
+                {expertise.map((item) => (
+                  <article key={item.number} className="border-b border-slate-200 py-6 md:border-b-0 md:border-r md:px-6 md:first:pl-0 md:last:border-r-0">
+                    <span className="font-mono text-xs text-sky-700">{item.number}</span>
+                    <h3 className="mt-8 font-display text-xl font-semibold text-slate-950">{item.title}</h3>
+                    <p className="mt-3 text-sm leading-6 text-slate-600">{item.text}</p>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <section id="work" className="border-t border-slate-200 py-20 sm:py-28">
+            <div className="mb-10 flex items-end justify-between">
+              <div>
+                <p className="font-mono text-xs uppercase tracking-[0.18em] text-sky-700">Selected work / 02</p>
+                <h2 className="mt-3 font-display text-4xl font-semibold tracking-tight text-slate-950 sm:text-5xl">
+                  Applied AI systems
+                </h2>
+              </div>
+              <span className="hidden font-mono text-xs text-slate-500 sm:block">
+                {projects.length.toString().padStart(2, '0')} projects
+              </span>
+            </div>
+
+            {projects.length === 0 ? (
+              <div className="border border-dashed border-slate-300 p-16 text-center">
+                <p className="text-sm text-slate-500">
+                  No projects yet. Add your first project from{' '}
+                  <a href="/admin" className="font-semibold text-sky-700 underline underline-offset-4">/admin</a>.
+                </p>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+                {projects.map((project) => (
+                  <ProjectCard key={project.id} project={project} onSelect={setSelected} />
+                ))}
+              </div>
+            )}
+          </section>
+
+          <section className="mb-20 flex flex-col items-start justify-between gap-8 bg-slate-950 px-6 py-12 sm:flex-row sm:items-end sm:px-10 sm:py-16">
+            <div>
+              <p className="font-mono text-xs uppercase tracking-[0.18em] text-sky-400">Contact / 03</p>
+              <h2 className="mt-4 max-w-xl font-display text-3xl font-semibold text-white sm:text-5xl">Have an AI system to build or improve?</h2>
+            </div>
+            <a href={`mailto:${siteConfig.email}`} className="min-h-12 border border-sky-400 px-5 py-3 text-sm font-semibold text-sky-300 transition-colors hover:bg-sky-400 hover:text-slate-950">
+              Start a conversation
+            </a>
+          </section>
         </div>
 
-        {projects.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-white/10 bg-white/[0.02] p-16 text-center">
-            <p className="text-sm text-zinc-500">
-              No projects yet. Add your first one from{' '}
-              <a href="/admin" className="text-indigo-300 underline underline-offset-4">
-                /admin
-              </a>
-              .
-            </p>
-          </div>
-        ) : (
-          <div className="grid auto-rows-[220px] grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {projects.map((project) => (
-              <ProjectCard key={project.id} project={project} onSelect={setSelected} />
-            ))}
-          </div>
-        )}
-      </section>
-
-      <ProjectModal project={selected} onClose={() => setSelected(null)} />
+        <ProjectModal project={selected} onClose={() => setSelected(null)} />
       </main>
     </>
   );

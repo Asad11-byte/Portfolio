@@ -4,122 +4,94 @@ import { motion } from 'framer-motion';
 import Image from 'next/image';
 import { siteConfig } from '@/lib/site-config';
 
-const container = {
-  hidden: {},
-  show: {
-    transition: { staggerChildren: 0.08, delayChildren: 0.1 },
-  },
-};
-
-const item = {
-  hidden: { opacity: 0, y: 16 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } },
-};
-
-export default function Hero() {
-  const initials = siteConfig.name
-    .split(' ')
-    .map((part) => part[0])
-    .join('')
-    .slice(0, 2)
-    .toUpperCase();
+export default function Hero({ projectCount }: { projectCount: number }) {
+  const capabilities = [
+    'LLM applications',
+    'Agentic workflows',
+    'RAG systems',
+  ];
 
   return (
-    <section className="relative flex min-h-[92vh] items-center overflow-hidden px-6 pt-28 sm:px-10 lg:px-16">
-      {/* Ambient background */}
-      <div className="pointer-events-none absolute inset-0 bg-grid-fade" />
-      <div className="pointer-events-none absolute left-1/2 top-0 h-[600px] w-[900px] -translate-x-1/2 -translate-y-1/3 rounded-full bg-indigo-600/10 blur-[120px]" />
-      <div className="bg-noise pointer-events-none absolute inset-0" />
+    <section className="relative isolate flex min-h-[760px] items-center overflow-hidden border-b border-slate-200/70 pb-16 pt-28 sm:min-h-[820px] lg:min-h-[780px] lg:pb-20 lg:pt-32">
+      <div className="hero-grid absolute inset-0 -z-20" />
+      <div className="absolute right-0 top-20 -z-10 h-72 w-72 rounded-full bg-sky-100 blur-3xl lg:h-[520px] lg:w-[520px]" />
 
       <motion.div
-        variants={container}
-        initial="hidden"
-        animate="show"
-        className="relative mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-14 lg:grid-cols-[1.15fr_0.85fr]"
+        initial={{ opacity: 0, y: 18 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+        className="grid w-full items-center gap-14 lg:grid-cols-[1fr_390px]"
       >
-        {/* Text column */}
         <div>
-          <motion.div variants={item} className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.18em] text-zinc-500">
-            <span className="h-2 w-2 rounded-full bg-blue-400 shadow-[0_0_0_4px_rgba(96,165,250,0.12)]" />
-            Available for select projects
-          </motion.div>
+          <div className="mb-7 flex items-center gap-3">
+            <span className="h-px w-8 bg-sky-600" />
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-slate-600">
+              AI Engineer · {siteConfig.location}
+            </p>
+          </div>
 
-          <motion.h1
-            variants={item}
-            className="mt-5 font-display text-4xl font-semibold leading-[1.1] text-white sm:text-5xl lg:text-[3.4rem]"
-          >
-            {siteConfig.role}
-          </motion.h1>
+          <h1 className="max-w-4xl font-display text-[3.25rem] font-semibold leading-[0.96] tracking-[-0.045em] text-slate-950 sm:text-[4.5rem] lg:text-[5.6rem]">
+            Building intelligent systems that{' '}
+            <span className="text-sky-700">work in the real world.</span>
+          </h1>
 
-          <motion.p variants={item} className="mt-3 font-display text-xl text-zinc-300 sm:text-2xl">
-            {siteConfig.name} <span className="text-zinc-600">—</span> {siteConfig.location}
-          </motion.p>
+          <p className="mt-7 max-w-2xl text-lg leading-8 text-slate-600 sm:text-xl">
+            {siteConfig.tagline} I design and ship AI products across LLM orchestration,
+            retrieval, and reliable application infrastructure.
+          </p>
 
-          <motion.p
-            variants={item}
-            className="mt-6 max-w-md text-base leading-relaxed text-zinc-400"
-          >
-            {siteConfig.tagline}
-          </motion.p>
-
-          <motion.div variants={item} className="mt-9 flex flex-wrap items-center gap-4">
+          <div className="mt-9 flex flex-wrap gap-3">
             <a
               href="#work"
-              className="inline-flex cursor-pointer items-center border border-white bg-white px-5 py-3 text-sm font-medium text-zinc-950 transition-colors hover:border-blue-400 hover:bg-blue-400"
+              className="inline-flex min-h-12 items-center justify-center bg-sky-700 px-5 text-sm font-semibold text-white transition-colors hover:bg-sky-800"
             >
-              View my work
+              Explore selected work
             </a>
             <a
-              href={siteConfig.resumeUrl}
-              className="inline-flex cursor-pointer items-center border border-white/20 px-5 py-3 text-sm font-medium text-zinc-200 transition-colors hover:border-blue-400 hover:text-blue-300"
+              href={`mailto:${siteConfig.email}`}
+              className="inline-flex min-h-12 items-center justify-center border border-slate-300 bg-white px-5 text-sm font-semibold text-slate-900 transition-colors hover:border-slate-500"
             >
-              Resume
+              Start a conversation
             </a>
-          </motion.div>
+          </div>
 
-          <motion.div variants={item} className="mt-10 flex gap-5 text-sm text-zinc-500">
-            <a href={siteConfig.socials.github} className="hover:text-zinc-200">
-              GitHub
-            </a>
-            <a href={siteConfig.socials.linkedin} className="hover:text-zinc-200">
-              LinkedIn
-            </a>
-            <a href={siteConfig.socials.twitter} className="hover:text-zinc-200">
-              X
-            </a>
-            <a href={`mailto:${siteConfig.email}`} className="hover:text-zinc-200">
-              Email
-            </a>
-          </motion.div>
+          <div className="mt-12 flex flex-wrap gap-x-8 gap-y-3 border-t border-slate-200 pt-5">
+            {capabilities.map((item) => (
+              <span key={item} className="flex items-center gap-2 text-sm text-slate-600">
+                <span className="h-1.5 w-1.5 bg-sky-600" />
+                {item}
+              </span>
+            ))}
+          </div>
         </div>
 
-        {/* Portrait column */}
-        <motion.div variants={item} className="relative mx-auto aspect-[4/5] w-full max-w-sm">
-          <div className="absolute -inset-3 bg-gradient-to-br from-blue-500/20 via-transparent to-transparent blur-2xl" />
-          <div className="relative h-full w-full overflow-hidden border border-white/15 bg-zinc-900">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.98 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.75, delay: 0.12 }}
+          className="relative mx-auto w-full max-w-[390px]"
+        >
+          <div className="absolute -left-5 top-10 h-20 w-20 border-l border-t border-sky-300" />
+          <div className="relative aspect-[4/5] overflow-hidden border border-slate-300 bg-slate-100">
             {siteConfig.avatarUrl ? (
               <Image
                 src={siteConfig.avatarUrl}
-                alt={siteConfig.name}
+                alt={`${siteConfig.name}, AI Engineer`}
                 fill
-                sizes="(min-width: 1024px) 384px, 320px"
-                className="object-cover"
+                sizes="390px"
+                className="object-cover grayscale-[15%]"
                 priority
               />
-            ) : (
-              // Placeholder until a real photo is set — a quiet monogram
-              // rather than a generic person icon, so it still looks
-              // intentional before the photo is dropped in.
-              <div className="flex h-full w-full flex-col items-center justify-center gap-4 bg-gradient-to-br from-zinc-900 to-zinc-950">
-                <span className="font-display text-6xl font-semibold text-zinc-700">
-                  {initials}
-                </span>
-                <p className="max-w-[70%] text-center text-xs text-zinc-600">
-                  Photo pending — set <code className="text-zinc-500">avatarUrl</code> in{' '}
-                  <code className="text-zinc-500">lib/site-config.ts</code>
-                </p>
-              </div>
-            )}
+            ) : null}
+          </div>
+          <div className="absolute -bottom-5 -right-5 w-[230px] border border-slate-300 bg-white p-4 shadow-[0_16px_50px_rgba(15,23,42,0.12)]">
+            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-500">
+              Portfolio index
+            </p>
+            <div className="mt-2 flex items-end justify-between">
+              <span className="text-3xl font-semibold text-slate-950">{projectCount.toString().padStart(2, '0')}</span>
+              <span className="text-xs text-slate-500">selected systems</span>
+            </div>
           </div>
         </motion.div>
       </motion.div>
