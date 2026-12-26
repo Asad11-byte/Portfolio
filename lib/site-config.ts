@@ -1,13 +1,13 @@
 export const siteConfig = {
   name: 'Asad Ali',
-  role: 'Ai Engineer',
+  role: 'AI Engineer',
   tagline:
-    'I build fast, animation-rich products — from real-time backends to interfaces that feel alive.',
+    'I build practical AI systems — from retrieval pipelines and LLM applications to agentic workflows.',
   location: 'Based in M.B Din, Pakistan',
-  email: 'you@example.com',
+  email: 'aar.355230@gmail.com',
   socials: {
     github: 'https://github.com/Asad11-byte',
-    linkedin: 'https://www.linkedin.com/in/asad-ali111/',
+    linkedin: 'https://www.linkedin.com/in/asad-ali11/',
     twitter: 'https://x.com/your-username',
   },
   resumeUrl: '/resume.pdf',

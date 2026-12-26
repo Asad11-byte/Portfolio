@@ -36,8 +36,8 @@ export default function Hero({ projectCount }: { projectCount: number }) {
           </h1>
 
           <p className="mt-7 max-w-2xl text-lg leading-8 text-slate-600 dark:text-slate-300 sm:text-xl">
-            {siteConfig.tagline} I design and ship AI products across LLM orchestration,
-            retrieval, and reliable application infrastructure.
+            {siteConfig.tagline} I combine RAG, LangGraph, Python, and modern web engineering
+            to turn AI concepts into reliable products.
           </p>
 
           <div className="mt-9 flex flex-wrap gap-3">
@@ -52,6 +52,18 @@ export default function Hero({ projectCount }: { projectCount: number }) {
               className="inline-flex min-h-12 items-center justify-center border border-slate-300 bg-white px-5 text-sm font-semibold text-slate-900 transition-colors hover:border-slate-500 dark:border-white/20 dark:bg-slate-950 dark:text-white"
             >
               Start a conversation
+            </a>
+          </div>
+
+          <div className="mt-5 flex flex-wrap items-center gap-5 text-sm text-slate-500 dark:text-slate-400">
+            <a className="transition-colors hover:text-sky-700 dark:hover:text-sky-300" href={siteConfig.socials.github} target="_blank" rel="noreferrer">
+              GitHub
+            </a>
+            <a className="transition-colors hover:text-sky-700 dark:hover:text-sky-300" href={siteConfig.socials.linkedin} target="_blank" rel="noreferrer">
+              LinkedIn
+            </a>
+            <a className="transition-colors hover:text-sky-700 dark:hover:text-sky-300" href={`mailto:${siteConfig.email}`}>
+              Email
             </a>
           </div>
 

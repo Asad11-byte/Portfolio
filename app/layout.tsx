@@ -21,12 +21,12 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: `${siteConfig.name} — ${siteConfig.role}`,
-  description: siteConfig.tagline,
+  title: `${siteConfig.name} — ${siteConfig.role} | RAG, Agents & LLM Applications`,
+  description: `${siteConfig.tagline} Based in Mandi Bahauddin, Pakistan.`,
   metadataBase: new URL('https://example.com'),
   openGraph: {
     title: `${siteConfig.name} — ${siteConfig.role}`,
-    description: siteConfig.tagline,
+    description: `${siteConfig.tagline} Based in Mandi Bahauddin, Pakistan.`,
     type: 'website',
   },
 };
