@@ -31,7 +31,7 @@ export default function HomeClient({ projects }: { projects: Project[] }) {
   return (
     <>
       <Header />
-      <main className="bg-white">
+      <main className="bg-white text-slate-950 transition-colors dark:bg-slate-950 dark:text-white">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           <Hero projectCount={projects.length} />
 
@@ -39,25 +39,25 @@ export default function HomeClient({ projects }: { projects: Project[] }) {
             <div className="grid gap-10 lg:grid-cols-[0.65fr_1.35fr]">
               <div>
                 <p className="font-mono text-xs uppercase tracking-[0.18em] text-sky-700">Expertise / 01</p>
-                <h2 className="mt-4 max-w-sm font-display text-4xl font-semibold tracking-tight text-slate-950">From model capability to useful software.</h2>
+                <h2 className="mt-4 max-w-sm font-display text-4xl font-semibold tracking-tight text-slate-950 dark:text-white">From model capability to useful software.</h2>
               </div>
-              <div className="grid border-t border-slate-200 md:grid-cols-3">
+              <div className="grid border-t border-slate-200 dark:border-white/10 md:grid-cols-3">
                 {expertise.map((item) => (
-                  <article key={item.number} className="border-b border-slate-200 py-6 md:border-b-0 md:border-r md:px-6 md:first:pl-0 md:last:border-r-0">
+                  <article key={item.number} className="border-b border-slate-200 py-6 dark:border-white/10 md:border-b-0 md:border-r md:px-6 md:first:pl-0 md:last:border-r-0">
                     <span className="font-mono text-xs text-sky-700">{item.number}</span>
-                    <h3 className="mt-8 font-display text-xl font-semibold text-slate-950">{item.title}</h3>
-                    <p className="mt-3 text-sm leading-6 text-slate-600">{item.text}</p>
+                    <h3 className="mt-8 font-display text-xl font-semibold text-slate-950 dark:text-white">{item.title}</h3>
+                    <p className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-400">{item.text}</p>
                   </article>
                 ))}
               </div>
             </div>
           </section>
 
-          <section id="work" className="border-t border-slate-200 py-20 sm:py-28">
+          <section id="work" className="border-t border-slate-200 py-20 dark:border-white/10 sm:py-28">
             <div className="mb-10 flex items-end justify-between">
               <div>
                 <p className="font-mono text-xs uppercase tracking-[0.18em] text-sky-700">Selected work / 02</p>
-                <h2 className="mt-3 font-display text-4xl font-semibold tracking-tight text-slate-950 sm:text-5xl">
+                <h2 className="mt-3 font-display text-4xl font-semibold tracking-tight text-slate-950 dark:text-white sm:text-5xl">
                   Applied AI systems
                 </h2>
               </div>
@@ -82,7 +82,7 @@ export default function HomeClient({ projects }: { projects: Project[] }) {
             )}
           </section>
 
-          <section className="mb-20 flex flex-col items-start justify-between gap-8 bg-slate-950 px-6 py-12 sm:flex-row sm:items-end sm:px-10 sm:py-16">
+          <section className="mb-20 flex flex-col items-start justify-between gap-8 bg-slate-950 px-6 py-12 dark:bg-sky-950/40 sm:flex-row sm:items-end sm:px-10 sm:py-16">
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.18em] text-sky-400">Contact / 03</p>
               <h2 className="mt-4 max-w-xl font-display text-3xl font-semibold text-white sm:text-5xl">Have an AI system to build or improve?</h2>

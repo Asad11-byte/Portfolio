@@ -12,9 +12,9 @@ export default function Hero({ projectCount }: { projectCount: number }) {
   ];
 
   return (
-    <section className="relative isolate flex min-h-[760px] items-center overflow-hidden border-b border-slate-200/70 pb-16 pt-28 sm:min-h-[820px] lg:min-h-[780px] lg:pb-20 lg:pt-32">
+    <section className="relative isolate flex min-h-[760px] items-center overflow-hidden border-b border-slate-200/70 pb-16 pt-28 dark:border-white/10 sm:min-h-[820px] lg:min-h-[780px] lg:pb-20 lg:pt-32">
       <div className="hero-grid absolute inset-0 -z-20" />
-      <div className="absolute right-0 top-20 -z-10 h-72 w-72 rounded-full bg-sky-100 blur-3xl lg:h-[520px] lg:w-[520px]" />
+      <div className="absolute right-0 top-20 -z-10 h-72 w-72 rounded-full bg-sky-100 blur-3xl dark:bg-sky-900/20 lg:h-[520px] lg:w-[520px]" />
 
       <motion.div
         initial={{ opacity: 0, y: 18 }}
@@ -25,17 +25,17 @@ export default function Hero({ projectCount }: { projectCount: number }) {
         <div>
           <div className="mb-7 flex items-center gap-3">
             <span className="h-px w-8 bg-sky-600" />
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-slate-600">
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-slate-600 dark:text-slate-400">
               AI Engineer · {siteConfig.location}
             </p>
           </div>
 
-          <h1 className="max-w-4xl font-display text-[3.25rem] font-semibold leading-[0.96] tracking-[-0.045em] text-slate-950 sm:text-[4.5rem] lg:text-[5.6rem]">
+          <h1 className="max-w-4xl font-display text-[3.25rem] font-semibold leading-[0.96] tracking-[-0.045em] text-slate-950 dark:text-white sm:text-[4.5rem] lg:text-[5.6rem]">
             Building intelligent systems that{' '}
             <span className="text-sky-700">work in the real world.</span>
           </h1>
 
-          <p className="mt-7 max-w-2xl text-lg leading-8 text-slate-600 sm:text-xl">
+          <p className="mt-7 max-w-2xl text-lg leading-8 text-slate-600 dark:text-slate-300 sm:text-xl">
             {siteConfig.tagline} I design and ship AI products across LLM orchestration,
             retrieval, and reliable application infrastructure.
           </p>
@@ -49,15 +49,15 @@ export default function Hero({ projectCount }: { projectCount: number }) {
             </a>
             <a
               href={`mailto:${siteConfig.email}`}
-              className="inline-flex min-h-12 items-center justify-center border border-slate-300 bg-white px-5 text-sm font-semibold text-slate-900 transition-colors hover:border-slate-500"
+              className="inline-flex min-h-12 items-center justify-center border border-slate-300 bg-white px-5 text-sm font-semibold text-slate-900 transition-colors hover:border-slate-500 dark:border-white/20 dark:bg-slate-950 dark:text-white"
             >
               Start a conversation
             </a>
           </div>
 
-          <div className="mt-12 flex flex-wrap gap-x-8 gap-y-3 border-t border-slate-200 pt-5">
+          <div className="mt-12 flex flex-wrap gap-x-8 gap-y-3 border-t border-slate-200 pt-5 dark:border-white/10">
             {capabilities.map((item) => (
-              <span key={item} className="flex items-center gap-2 text-sm text-slate-600">
+              <span key={item} className="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
                 <span className="h-1.5 w-1.5 bg-sky-600" />
                 {item}
               </span>
@@ -84,12 +84,12 @@ export default function Hero({ projectCount }: { projectCount: number }) {
               />
             ) : null}
           </div>
-          <div className="absolute -bottom-5 -right-5 w-[230px] border border-slate-300 bg-white p-4 shadow-[0_16px_50px_rgba(15,23,42,0.12)]">
+          <div className="absolute -bottom-5 -right-5 w-[230px] border border-slate-300 bg-white p-4 shadow-[0_16px_50px_rgba(15,23,42,0.12)] dark:border-white/15 dark:bg-slate-900">
             <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-500">
               Portfolio index
             </p>
             <div className="mt-2 flex items-end justify-between">
-              <span className="text-3xl font-semibold text-slate-950">{projectCount.toString().padStart(2, '0')}</span>
+              <span className="text-3xl font-semibold text-slate-950 dark:text-white">{projectCount.toString().padStart(2, '0')}</span>
               <span className="text-xs text-slate-500">selected systems</span>
             </div>
           </div>

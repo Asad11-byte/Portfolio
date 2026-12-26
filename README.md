@@ -1,136 +1,174 @@
-# Developer Portfolio
+# AI Engineer Portfolio
 
-Next.js 14 (App Router) + TypeScript + Tailwind + Framer Motion + Lenis, with a
-local `/admin` panel for adding, editing, and deleting projects — no
-third-party CMS.
+A responsive AI engineer portfolio built with Next.js 14, TypeScript, Tailwind
+CSS, Framer Motion, and Lenis. It presents an AI engineering profile, expertise,
+selected projects, project details, and an administration panel for portfolio
+content.
 
-## Stack
+## Highlights
 
-- **Framework**: Next.js 14 App Router, TypeScript
-- **Styling**: Tailwind CSS
-- **Motion**: Framer Motion (shared-element `layoutId` card → modal transition)
-- **Scroll**: Lenis (`lenis/react`) for inertia smooth scroll, disabled automatically
-  when `prefers-reduced-motion` is set
-- **Media**: Supabase Storage (public buckets) serving MP4 previews + poster images
-  straight to `<video>`/`<img>` tags via CDN URL
-- **Data**: a JSON file (`data/projects.json`) read/written by `lib/db.ts`,
-  edited through `/admin`
+- AI engineer-focused public design
+- Dark mode by default with a persistent light/dark theme toggle
+- Responsive desktop and mobile navigation
+- Expertise and selected-work sections
+- Shared-element project cards and detail modal
+- Hover-to-play project preview videos
+- Reduced-motion support
+- Local project administration through `/admin`
+- Supabase Storage integration for project media
 
-## 1. Install & run
+## Technology
+
+- Next.js 14 App Router
+- React 18 and TypeScript
+- Tailwind CSS
+- Framer Motion
+- Lenis smooth scrolling
+- Supabase Storage
+- File-backed local project data
+
+## Getting started
 
 ```bash
 npm install
-cp .env.local.example .env.local   # then fill in the values below
 npm run dev
 ```
 
-## 2. Add your photo
+Open `http://localhost:3000`.
 
-Drop a photo into `/public` (e.g. `/public/me.jpg`) or upload it to a
-Supabase bucket, then set it in `lib/site-config.ts`:
+Create a `.env.local` from [`.env.local copy.example`](.env.local%20copy.example)
+and provide the required values:
 
-```ts
-avatarUrl: '/me.jpg', // or a Supabase public URL
+```dotenv
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_ANON_KEY=
+ADMIN_PASSWORD=change-me
+ADMIN_SESSION_SECRET=generate-a-random-secret
 ```
 
-Until you do, the hero shows a clean placeholder — nothing breaks.
+Generate an admin session secret with:
 
-## 3. Set up Supabase Storage
+```bash
+openssl rand -hex 32
+```
 
-1. Create a project at supabase.com.
-2. Under **Storage**, create two **public** buckets: `project-videos` and
-   `project-images`.
-3. Copy your project URL and `anon` public key into `.env.local` as
-   `NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
-4. Add Storage policies so the admin panel (using the anon key, from your own
-   browser) can upload and remove files. In the SQL editor:
+## Profile configuration
+
+Update the portfolio identity and links in `lib/site-config.ts`, including:
+
+- Name and role
+- Location
+- Tagline
+- Email
+- Social links
+- Resume URL
+- Avatar URL
+
+Place a local portrait in `public/` and set `avatarUrl`, for example:
+
+```ts
+avatarUrl: '/me.jpeg',
+```
+
+## Project data
+
+Projects are stored in `data/projects.json` for local development and managed
+through `lib/db.ts`. Add or edit projects from `/admin` after configuring and
+starting the app.
+
+The public project interface supports titles, descriptions, categories,
+technology stacks, years, media URLs, live/source links, and card layout data.
+
+## Supabase Storage
+
+Create a Supabase project and public buckets named `project-videos` and
+`project-images`. Add the project URL and browser anon key to `.env.local`.
+
+Example storage policies for a local/solo admin setup:
 
 ```sql
-create policy "Allow uploads to project media"
+create policy "Allow project media uploads"
 on storage.objects for insert
 to anon
 with check (bucket_id in ('project-videos', 'project-images'));
 
-create policy "Allow deletes on project media"
+create policy "Allow project media deletes"
 on storage.objects for delete
 to anon
 using (bucket_id in ('project-videos', 'project-images'));
 ```
 
-This is fine for a solo local admin tool. If you ever expose `/admin` on the
-public internet, tighten this to an authenticated Supabase role instead of
-`anon`.
+For public deployment, replace permissive `anon` storage policies and protect
+the admin workflow with appropriate authentication and authorization.
 
-## 4. Set your admin password
+## Theme
 
-In `.env.local`:
+The public website defaults to dark mode. The header toggle switches between
+dark and light and stores the preference in `localStorage`. The initial theme
+is applied before React hydration to reduce a flash of the wrong theme.
 
+## Administration
+
+Visit `/admin/login` to authenticate, then use `/admin` to manage projects.
+The local JSON implementation is suitable for development. Its write behavior
+is not persistent across Vercel serverless invocations or deployments.
+
+For production editing, replace `lib/db.ts`'s file operations with a persistent
+database such as Supabase Postgres while preserving its exported function
+contracts.
+
+## Build and deployment
+
+Run a production build:
+
+```bash
+npm run build
+npm start
 ```
-ADMIN_PASSWORD=pick-something-only-you-know
-ADMIN_SESSION_SECRET=$(openssl rand -hex 32)
-```
 
-Visit `/admin`, log in, and you can add, edit, and delete projects — each
-with poster image + preview/detail video uploads straight to Supabase.
+The repository includes `vercel.json`. When deploying to Vercel:
 
-## 5. Deploying to Vercel
+1. Import the repository.
+2. Configure `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`,
+   `ADMIN_PASSWORD`, and `ADMIN_SESSION_SECRET`.
+3. Configure the production database/storage architecture before relying on
+   `/admin` writes.
 
-Everything works as-is **except** one thing: `data/projects.json` is written
-by `lib/db.ts` using the filesystem, and Vercel's serverless functions have a
-read-only filesystem outside `/tmp`. That means:
-
-- Reading projects (the public site) always works.
-- Editing through `/admin` on Vercel will not persist across deploys or
-  separate function invocations.
-
-For editing to work in production, swap `lib/db.ts`'s implementation for a
-real table — Supabase Postgres is the natural choice since you already have a
-Supabase project — while keeping the same exported function signatures
-(`getProjects`, `createProject`, `updateProject`, `deleteProject`,
-`reorderProjects`). Nothing else in the app needs to change.
-
-Add the same environment variables in your Vercel project settings.
+The same environment variable names should be added to Vercel Project Settings.
 
 ## Project structure
 
-```
+```text
 app/
-  layout.tsx            root layout, fonts, SmoothScroll provider
-  page.tsx               landing page (server component, reads data/projects.json)
+  layout.tsx
+  page.tsx
+  globals.css
   admin/
-    login/page.tsx       password gate
-    page.tsx              CRUD dashboard
   api/
-    projects/route.ts             GET (public) / POST (admin)
-    projects/[id]/route.ts        GET / PUT / DELETE (admin)
-    admin/login/route.ts          sets session cookie
-    admin/logout/route.ts         clears session cookie
 components/
-  Hero.tsx               hero section incl. photo placeholder
-  HomeClient.tsx          client wrapper holding modal state
-  ProjectCard.tsx          bento card, hover-to-play preview video
-  ProjectModal.tsx          shared-element expanded modal
-  SmoothScroll.tsx          Lenis provider + body-scroll-lock hook
-  TechBadge.tsx
-  admin/AdminDashboard.tsx   full CRUD UI + Supabase upload
+  Header.tsx
+  Hero.tsx
+  HomeClient.tsx
+  ProjectCard.tsx
+  ProjectModal.tsx
+  SmoothScroll.tsx
+  admin/
 data/
-  projects.ts             Project type + seed data
-  projects.json            live data store (git-ignored after first edit if you prefer)
 lib/
-  db.ts                    file-backed datastore
-  auth.ts                  admin session check
-  site-config.ts            your name, tagline, socials, avatar
-  supabaseClient.ts          browser Supabase client + upload/delete helpers
-middleware.ts              protects /admin and mutating /api/projects calls
+public/
+.github/prompts/
+  ui-ux-pro-max/
 ```
 
-## Notes
+## Accessibility and motion
 
-- Card → modal uses matching `layoutId`s (`card-{id}`, `video-{id}`) on the
-  card wrapper and the `<video>` itself, so Framer Motion animates both as one
-  continuous shared element.
-- Cards only mount their `<video>` once in view (`useInView`, `once: true`)
-  and only play on hover/focus — nothing autoplays off-screen.
-- Reduced motion: Lenis is skipped entirely, and a global CSS rule collapses
-  all animation/transition durations, when `prefers-reduced-motion: reduce`
-  is set.
+- Visible keyboard focus styles
+- Semantic navigation and controls
+- Escape-key project modal dismissal
+- Project previews avoid playing off-screen
+- Global reduced-motion handling disables Lenis and collapses animations
+
+## UI/UX Pro Max
+
+UI/UX Pro Max is installed under `.github/prompts/ui-ux-pro-max/` for
+Copilot-assisted design guidance and local design-system searches.

@@ -33,8 +33,20 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="dark">
-      <body className={`${display.variable} ${body.variable} ${mono.variable} bg-base-950`}>
+    <html lang="en" className="dark" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function () {
+                var theme = localStorage.getItem('portfolio-theme');
+                document.documentElement.classList.toggle('dark', theme !== 'light');
+              })();
+            `,
+          }}
+        />
+      </head>
+      <body className={`${display.variable} ${body.variable} ${mono.variable}`}>
         <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>
